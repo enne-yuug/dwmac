@@ -64,9 +64,14 @@ struct MenuBarStyleButton: View {
             viewModel.experimentalUISettings.displayStyle = style
         } label: {
             Toggle(isOn: .constant(viewModel.experimentalUISettings.displayStyle == style)) {
-                MenuBarLabel(style: style, color: color)
-                    .environmentObject(viewModel)
-                Text(" -  " + style.title)
+                // Since SDK 27, menu item images are hidden by default; .titleAndIcon keeps the style preview visible
+                Label {
+                    Text(" -  " + style.title)
+                } icon: {
+                    MenuBarLabel(style: style, color: color)
+                        .environmentObject(viewModel)
+                }
+                .labelStyle(.titleAndIcon)
             }
         }
     }
