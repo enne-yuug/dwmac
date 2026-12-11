@@ -108,7 +108,7 @@ private let configParser: [String: any ParserProtocol<Config>] = [
     "automatically-unhide-macos-hidden-apps": Parser(\.automaticallyUnhideMacosHiddenApps, parseBool),
     persistentWorkspacesKey: Parser(\.persistentWorkspaces, parsePersistentWorkspaces),
     "exec-on-workspace-change": Parser(\.execOnWorkspaceChange, parseArrayOfStrings),
-    "default-mfact": Parser(\.defaultMfact, parseFloat),
+    "default-mfact": Parser(\.defaultMfact, parseMfact),
     "attach-below": Parser(\.attachBelow, parseBool),
     "center-floating-windows": Parser(\.centerFloatingWindows, parseBool),
     "exec": Parser(\.execConfig, parseExecConfig),
@@ -317,6 +317,14 @@ private func parseDefaultContainerOrientation(_ raw: TOMLValueConvertible, _ bac
     parseString(raw, backtrace).flatMap {
         DefaultContainerOrientation(rawValue: $0)
             .orFailure(.semantic(backtrace, "Can't parse default container orientation '\($0)'"))
+    }
+}
+
+private func parseMfact(_ raw: TOMLValueConvertible, _ backtrace: TomlBacktrace) -> ParsedToml<Double> {
+    parseFloat(raw, backtrace).flatMap {
+        mfactRange.contains($0)
+            ? .success($0)
+            : .failure(.semantic(backtrace, "Must be between \(mfactRange.lowerBound) and \(mfactRange.upperBound), got \($0)"))
     }
 }
 

@@ -1,6 +1,9 @@
 import AppKit
 import Common
 
+/// The master's share of the workspace. The mfact command clamps to it and the default-mfact config option must be in it
+let mfactRange: ClosedRange<Double> = 0.05 ... 0.95
+
 struct MfactCommand: Command {
     let args: MfactCmdArgs
     /*conforms*/ var shouldResetClosedWindowsCache = false
@@ -17,9 +20,8 @@ struct MfactCommand: Command {
             case .subtract(let value): workspace.mfact -= CGFloat(value)
         }
 
-        // Clamp
-        if workspace.mfact < 0.05 { workspace.mfact = 0.05 }
-        if workspace.mfact > 0.95 { workspace.mfact = 0.95 }
+        if workspace.mfact < mfactRange.lowerBound { workspace.mfact = mfactRange.lowerBound }
+        if workspace.mfact > mfactRange.upperBound { workspace.mfact = mfactRange.upperBound }
 
         return true
     }
