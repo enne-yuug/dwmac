@@ -85,7 +85,7 @@ Requirements: Xcode 16+
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/hillyu/dwmac.git
+    git clone https://github.com/enne-yuug/dwmac.git
     cd dwmac
     ```
 2.  Run the installation script:
@@ -110,9 +110,9 @@ Dwmac is based on AeroSpace. If you are migrating, please note the following cha
 
 ## 📚 Documentation
 
-- [Guide](https://hillyu.github.io/dwmac/guide)
-- [Commands](https://hillyu.github.io/dwmac/commands)
-- [Configuration Examples](https://github.com/hillyu/dwmac/tree/main/docs/config-examples)
+- [Guide](https://enne-yuug.github.io/dwmac/guide)
+- [Commands](https://enne-yuug.github.io/dwmac/commands)
+- [Configuration Examples](https://github.com/enne-yuug/dwmac/tree/main/docs/config-examples)
 
 ## 🤝 Contributing
 

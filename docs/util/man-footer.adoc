@@ -1,13 +1,11 @@
 == Resources
 
-*Project homepage:* https://github.com/hillyu/Dwmac +
-*Guide:* https://hillyu.github.io/Dwmac/guide +
+*Project homepage:* https://github.com/enne-yuug/dwmac +
+*Guide:* https://enne-yuug.github.io/dwmac/guide +
 
 == BUGS
 
-Bugs can be reported to https://github.com/hillyu/Dwmac/discussions/categories/potential-bugs
-
-Maintainers will move verified bugs to https://github.com/hillyu/Dwmac/issues
+Bugs can be reported to https://github.com/enne-yuug/dwmac/issues
 
 == License
 

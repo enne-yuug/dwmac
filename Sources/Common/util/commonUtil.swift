@@ -24,7 +24,7 @@ public func dieT<T>(
     let message =
         """
         Please report to:
-            https://github.com/hillyu/Dwmac/discussions/categories/potential-bugs
+            https://github.com/enne-yuug/dwmac/issues
             Please describe what you did to trigger this error
 
         Message: \(_message)

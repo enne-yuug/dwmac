@@ -6,7 +6,7 @@
 config-version = 2
 
 # You can use it to add commands that run after Dwmac startup.
-# Available commands : https://hillyu.github.io/Dwmac/commands
+# Available commands : https://enne-yuug.github.io/dwmac/commands
 after-startup-command = []
 
 # Start Dwmac at login
@@ -33,14 +33,14 @@ default-root-container-orientation = 'auto'
 
 # Mouse follows focus when focused monitor changes
 # Drop it from your config, if you don't like this behavior
-# See https://hillyu.github.io/Dwmac/guide#on-focus-changed-callbacks
-# See https://hillyu.github.io/Dwmac/commands#move-mouse
+# See https://enne-yuug.github.io/dwmac/guide#on-focus-changed-callbacks
+# See https://enne-yuug.github.io/dwmac/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
-# Also see: https://hillyu.github.io/Dwmac/goodies#disable-hide-app
+# Also see: https://enne-yuug.github.io/dwmac/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = false
 
 # Whether to automatically center floating windows.
@@ -56,12 +56,12 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B",
                          "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
 
 # A callback that runs every time binding mode changes
-# See: https://hillyu.github.io/Dwmac/guide#binding-modes
-# See: https://hillyu.github.io/Dwmac/commands#mode
+# See: https://enne-yuug.github.io/dwmac/guide#binding-modes
+# See: https://enne-yuug.github.io/dwmac/commands#mode
 on-mode-changed = []
 
 # Possible values: (qwerty|dvorak|colemak)
-# See https://hillyu.github.io/Dwmac/guide#key-mapping
+# See https://enne-yuug.github.io/dwmac/guide#key-mapping
 [key-mapping]
     preset = 'qwerty'
 
@@ -72,7 +72,7 @@ on-mode-changed = []
 #                 In this example, 24 is a default value when there is no match.
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See:
-#                 https://hillyu.github.io/Dwmac/guide#assign-workspaces-to-monitors
+#                 https://enne-yuug.github.io/dwmac/guide#assign-workspaces-to-monitors
 [gaps]
     inner.horizontal = 0
     inner.vertical =   0
@@ -82,7 +82,7 @@ on-mode-changed = []
     outer.right =      0
 
 # 'main' binding mode declaration
-# See: https://hillyu.github.io/Dwmac/guide#binding-modes
+# See: https://enne-yuug.github.io/dwmac/guide#binding-modes
 # 'main' binding mode must be always presented
 # Fallback value (if you omit the key): mode.main.binding = {}
 [mode.main.binding]
@@ -102,9 +102,9 @@ on-mode-changed = []
 
     # All possible modifiers: cmd, alt, ctrl, shift
 
-    # All possible commands: https://hillyu.github.io/Dwmac/commands
+    # All possible commands: https://enne-yuug.github.io/dwmac/commands
 
-    # See: https://hillyu.github.io/Dwmac/commands#exec-and-forget
+    # See: https://enne-yuug.github.io/dwmac/commands#exec-and-forget
     # You can uncomment the following lines to open up terminal with alt + enter shortcut
     # alt-enter = '''exec-and-forget osascript -e '
     # tell application "Terminal"
@@ -113,25 +113,25 @@ on-mode-changed = []
     # end tell'
     # '''
 
-    # See: https://hillyu.github.io/Dwmac/commands#layout
+    # See: https://enne-yuug.github.io/dwmac/commands#layout
     cmd-alt-ctrl-slash = 'layout master-stack'
 
-    # See: https://hillyu.github.io/Dwmac/commands#focus
+    # See: https://enne-yuug.github.io/dwmac/commands#focus
     cmd-alt-ctrl-j = 'focus next'
     cmd-alt-ctrl-k = 'focus prev'
     cmd-alt-ctrl-h = 'mfact -0.1'
     cmd-alt-ctrl-l = 'mfact +0.1'
 
-    # See: https://hillyu.github.io/Dwmac/commands#move
+    # See: https://enne-yuug.github.io/dwmac/commands#move
     cmd-alt-ctrl-space = 'move-node-to-master'
     cmd-alt-ctrl-shift-j = 'swap next'
     cmd-alt-ctrl-shift-k = 'swap prev'
 
-    # See: https://hillyu.github.io/Dwmac/commands#resize
+    # See: https://enne-yuug.github.io/dwmac/commands#resize
     cmd-alt-ctrl-minus = 'resize smart -50'
     cmd-alt-ctrl-equal = 'resize smart +50'
 
-    # See: https://hillyu.github.io/Dwmac/commands#workspace
+    # See: https://enne-yuug.github.io/dwmac/commands#workspace
     cmd-alt-ctrl-1 = 'workspace 1'
     cmd-alt-ctrl-2 = 'workspace 2'
     cmd-alt-ctrl-3 = 'workspace 3'
@@ -142,7 +142,7 @@ on-mode-changed = []
     cmd-alt-ctrl-8 = 'workspace 8'
     cmd-alt-ctrl-9 = 'workspace 9'
 
-    # See: https://hillyu.github.io/Dwmac/commands#move-node-to-workspace
+    # See: https://enne-yuug.github.io/dwmac/commands#move-node-to-workspace
     cmd-alt-ctrl-shift-1 = 'move-node-to-workspace 1'
     cmd-alt-ctrl-shift-2 = 'move-node-to-workspace 2'
     cmd-alt-ctrl-shift-3 = 'move-node-to-workspace 3'
@@ -153,16 +153,16 @@ on-mode-changed = []
     cmd-alt-ctrl-shift-8 = 'move-node-to-workspace 8'
     cmd-alt-ctrl-shift-9 = 'move-node-to-workspace 9'
 
-    # See: https://hillyu.github.io/Dwmac/commands#workspace-back-and-forth
+    # See: https://enne-yuug.github.io/dwmac/commands#workspace-back-and-forth
     cmd-alt-ctrl-tab = 'workspace-back-and-forth'
-    # See: https://hillyu.github.io/Dwmac/commands#move-workspace-to-monitor
+    # See: https://enne-yuug.github.io/dwmac/commands#move-workspace-to-monitor
     cmd-alt-ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
-    # See: https://hillyu.github.io/Dwmac/commands#mode
+    # See: https://enne-yuug.github.io/dwmac/commands#mode
     cmd-alt-ctrl-shift-semicolon = 'mode service'
 
 # 'service' binding mode declaration.
-# See: https://hillyu.github.io/Dwmac/guide#binding-modes
+# See: https://enne-yuug.github.io/dwmac/guide#binding-modes
 [mode.service.binding]
     esc = ['reload-config', 'mode main']
     f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout

@@ -4,7 +4,7 @@
 # General Settings {{{
 # You can use it to add commands that run after Dwmac startup.
 # 'after-startup-command' is run after 'after-login-command'
-# Available commands : https://hillyu.github.io/Dwmac/commands
+# Available commands : https://enne-yuug.github.io/dwmac/commands
 after-startup-command = [
     # 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar',
     ]
@@ -21,21 +21,21 @@ start-at-login = true
 
 # Mouse follows focus when focused monitor changes
 # Drop it from your config, if you don't like this behavior
-# See https://hillyu.github.io/Dwmac/guide#on-focus-changed-callbacks
-# See https://hillyu.github.io/Dwmac/commands#move-mouse
+# See https://enne-yuug.github.io/dwmac/guide#on-focus-changed-callbacks
+# See https://enne-yuug.github.io/dwmac/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-mod-h key
-# Also see: https://hillyu.github.io/Dwmac/goodies#disable-hide-app
+# Also see: https://enne-yuug.github.io/dwmac/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = true
 
 default-mfact=0.6
 attach-below = true
 center-floating-windows = true
 # Possible values: (qwerty|dvorak|colemak)
-# See https://hillyu.github.io/Dwmac/guide#key-mapping
+# See https://enne-yuug.github.io/dwmac/guide#key-mapping
 
 
 mod = 'rcmd'
@@ -54,7 +54,7 @@ preset = 'qwerty'
 #                 In this example, 24 is a default value when there is no match.
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See:
-#                 https://hillyu.github.io/Dwmac/guide#assign-workspaces-to-monitors
+#                 https://enne-yuug.github.io/dwmac/guide#assign-workspaces-to-monitors
 [gaps]
 inner.horizontal = 10
 inner.vertical =   10
@@ -71,7 +71,7 @@ outer.right =      20
 
 # Main Mode Bindings {{{
 # 'main' binding mode declaration
-# See: https://hillyu.github.io/Dwmac/guide#binding-modes
+# See: https://enne-yuug.github.io/dwmac/guide#binding-modes
 # 'main' binding mode must be always presented
 # Fallback value (if you omit the key): mode.main.binding = {}
 [mode.main.binding]
@@ -91,10 +91,10 @@ outer.right =      20
 
 # All possible modifiers: cmd, mod, ctrl, shift
 
-# All possible commands: https://hillyu.github.io/Dwmac/commands
+# All possible commands: https://enne-yuug.github.io/dwmac/commands
 
 # Launchers & Config {{{
-# See: https://hillyu.github.io/Dwmac/commands#exec-and-forget
+# See: https://enne-yuug.github.io/dwmac/commands#exec-and-forget
 # You can uncomment the following lines to open up terminal with mod + enter shortcut
 # (like in i3)
 # mod-enter = '''exec-and-forget osascript -e '
@@ -111,17 +111,17 @@ mod-c ='exec-and-forget open -na Ghostty --args --title="mfloating" -e nvim .con
 mod-shift-e = 'reload-config'
 cmd-q ='close --quit-if-last-window'
 
-# See: https://hillyu.github.io/Dwmac/commands#mode
+# See: https://enne-yuug.github.io/dwmac/commands#mode
 mod-shift-semicolon = 'mode service'
 # }}}
 
 # Window Focus & Layout {{{
-# See: https://hillyu.github.io/Dwmac/commands#layout
+# See: https://enne-yuug.github.io/dwmac/commands#layout
 mod-shift-space = 'layout floating tiling'
 mod-f ='macos-native-fullscreen'
 rcmd-z ='fullscreen' # zoom window
 
-# See: https://hillyu.github.io/Dwmac/commands#focus
+# See: https://enne-yuug.github.io/dwmac/commands#focus
 mod-semicolon = 'focus-master-or-back' 
 mod-j = 'focus next'
 mod-k = 'focus prev'
@@ -130,7 +130,7 @@ mod-l = 'mfact +0.1'
 # }}}
 
 # Window Movement {{{
-# See: https://hillyu.github.io/Dwmac/commands#move
+# See: https://enne-yuug.github.io/dwmac/commands#move
 mod-space ='move-node-to-master'
 mod-shift-j = 'swap next'
 mod-shift-k = 'swap prev'
@@ -150,13 +150,13 @@ mod-shift-i = 'resize height -10'
 mod-shift-y = 'resize width -10'
 mod-shift-o = 'resize width +10'
 
-# See: https://hillyu.github.io/Dwmac/commands#resize
+# See: https://enne-yuug.github.io/dwmac/commands#resize
 mod-minus = 'resize smart -50'
 mod-equal = 'resize smart +50'
 # }}}
 
 # Workspace Management {{{
-# See: https://hillyu.github.io/Dwmac/commands#workspace
+# See: https://enne-yuug.github.io/dwmac/commands#workspace
 mod-1 = 'workspace 1'
 mod-2 = 'workspace 2'
 mod-3 = 'workspace 3'
@@ -189,7 +189,7 @@ mod-9 = 'workspace 9'
 # mod-y = 'workspace Y'
 # mod-z = 'workspace Z'
 
-# See: https://hillyu.github.io/Dwmac/commands#move-node-to-workspace
+# See: https://enne-yuug.github.io/dwmac/commands#move-node-to-workspace
 mod-shift-1 = 'move-node-to-workspace 1'
 mod-shift-2 = 'move-node-to-workspace 2'
 mod-shift-3 = 'move-node-to-workspace 3'
@@ -222,12 +222,12 @@ mod-shift-9 = 'move-node-to-workspace 9'
 # mod-shift-y = 'move-node-to-workspace Y'
 # mod-shift-z = 'move-node-to-workspace Z'
 #
-# See: https://hillyu.github.io/Dwmac/commands#workspace-back-and-forth
+# See: https://enne-yuug.github.io/dwmac/commands#workspace-back-and-forth
 mod-tab = 'workspace-back-and-forth'
 # }}}
 
 # Monitor Management {{{
-# See: https://hillyu.github.io/Dwmac/commands#move-workspace-to-monitor
+# See: https://enne-yuug.github.io/dwmac/commands#move-workspace-to-monitor
 mod-period = 'focus-monitor next'
 mod-comma = 'focus-monitor prev'
 mod-shift-period = 'move-node-to-monitor --wrap-around next'
@@ -254,7 +254,7 @@ run = 'layout floating'
 
 # Service Mode Bindings {{{
 # 'service' binding mode declaration.
-# See: https://hillyu.github.io/Dwmac/guide#binding-modes
+# See: https://enne-yuug.github.io/dwmac/guide#binding-modes
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
 # r = ['index', 'mode main'] # reset layout
