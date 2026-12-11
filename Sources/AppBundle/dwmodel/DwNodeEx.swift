@@ -46,7 +46,9 @@ extension DwNode {
     }
 
     var mostRecentWindowRecursive: Window? {
-        self as? Window ?? mostRecentChild?.mostRecentWindowRecursive
+        // Skip empty children (e.g. a native fullscreen container whose window closed) rather than stop at the most
+        // recent one. https://github.com/nikitabobko/AeroSpace/issues/2444
+        self as? Window ?? _mruChildren.lazy.compactMap(\.mostRecentWindowRecursive).first
     }
 
     var anyLeafWindowRecursive: Window? {

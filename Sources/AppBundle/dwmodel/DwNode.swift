@@ -6,7 +6,7 @@ open class DwNode: Equatable, AeroAny {
     var children: [DwNode] { _children }
     fileprivate final weak var _parent: NonLeafDwNodeObject? = nil
     final var parent: NonLeafDwNodeObject? { _parent }
-    private let _mruChildren: MruStack<DwNode> = MruStack()
+    let _mruChildren: MruStack<DwNode> = MruStack()
     // Usages:
     // - resize with mouse
     // - makeFloatingWindowsSeenAsTiling in focus command
