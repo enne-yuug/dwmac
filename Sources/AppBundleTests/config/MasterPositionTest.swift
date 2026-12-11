@@ -7,7 +7,7 @@ final class MasterPositionTest: XCTestCase {
         let (config, errors) = parseConfig(
             """
             master-position = 'right'
-            """
+            """,
         )
         assertEquals(errors, [])
         assertEquals(config.masterPosition, .right)
@@ -23,7 +23,7 @@ final class MasterPositionTest: XCTestCase {
         let (_, errors) = parseConfig(
             """
             master-position = 'foo'
-            """
+            """,
         )
         assertEquals(errors.descriptions, ["master-position: Can't parse master position 'foo'"])
     }

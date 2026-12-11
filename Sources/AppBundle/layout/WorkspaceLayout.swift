@@ -142,7 +142,7 @@ extension Window {
                 let monitorRect = targetMonitor.visibleRect
                 let topLeft = CGPoint(
                     x: monitorRect.topLeftX + (monitorRect.width - windowSize.width) / 2,
-                    y: monitorRect.topLeftY + (monitorRect.height - windowSize.height) / 2
+                    y: monitorRect.topLeftY + (monitorRect.height - windowSize.height) / 2,
                 )
                 setAxFrame(topLeft, nil)
             }
