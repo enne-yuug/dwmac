@@ -24,12 +24,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.0' # Adjust if needed, Gemfile says >= 2.6
-          bundler-cache: true
-
+      # Uses the runner's preinstalled Ruby, like AeroSpace's CI. build-docs.sh
+      # installs the gems into .deps/bundler-path itself.
       - name: Build Docs
         run: ./build-docs.sh
 
