@@ -16,7 +16,7 @@ func stringType(of some: Any) -> String {
 func interceptTermination(_ _signal: Int32) {
     signal(_signal, { signal in
         check(Thread.current.isMainThread)
-        Task {
+        Task.startUnstructured {
             defer { exit(signal) }
             try await terminationHandler.beforeTermination()
         }
