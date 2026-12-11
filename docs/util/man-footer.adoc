@@ -11,10 +11,12 @@ Maintainers will move verified bugs to https://github.com/hillyu/Dwmac/issues
 
 == License
 
-Copyright (C) 2023 Hillyu +
+Copyright (C) 2023 Nikita Bobko (AeroSpace) +
+Copyright (C) 2025 Hillyu (dwmac) +
+Copyright (C) 2026 Jakub Niekrasz +
 Free use of this software is granted under the terms of the MIT License +
 You can find the full text of Dwmac license and its dependencies in the 'legal' directory of the distributed zip archive.
 
 == AUTHOR
 
-Hillyu and contributors
+Jakub Niekrasz, based on dwmac by Hillyu and AeroSpace by Nikita Bobko, and contributors
