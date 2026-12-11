@@ -34,8 +34,16 @@ extension Workspace {
         }
 
         let gaps = context.resolvedGaps.inner
-        let gapH = CGFloat(gaps.horizontal)
-        let gapV = CGFloat(gaps.vertical)
+        let stackCount = windows.count - 1
+        let gapH: CGFloat
+        let gapV: CGFloat
+        if orientation == .h {
+            gapH = effectiveGap(CGFloat(gaps.horizontal), total: width, tiles: 2) // master | stack
+            gapV = effectiveGap(CGFloat(gaps.vertical), total: height, tiles: stackCount) // between stack rows
+        } else {
+            gapH = effectiveGap(CGFloat(gaps.horizontal), total: width, tiles: stackCount) // between stack columns
+            gapV = effectiveGap(CGFloat(gaps.vertical), total: height, tiles: 2) // master above stack
+        }
 
         let masterWidth: CGFloat
         let masterHeight: CGFloat
@@ -102,6 +110,14 @@ extension Workspace {
             }
         }
     }
+}
+
+/// The gap to put between `tiles` tiles that share `total` points: `gap`, or 0 if the gaps alone would leave the tiles
+/// no room. Without this, enough windows or a large enough gap gave stack windows a negative size
+/// (https://github.com/hillyu/dwmac/issues/4). Dropping the gap, rather than shrinking it, is how the issue's reporter
+/// fixed it in their fork.
+func effectiveGap(_ gap: CGFloat, total: CGFloat, tiles: Int) -> CGFloat {
+    CGFloat(tiles - 1) * gap < total ? gap : 0
 }
 
 private struct LayoutContext {
