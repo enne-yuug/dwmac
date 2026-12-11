@@ -32,10 +32,13 @@ Release artifact is built as App Bundle.
 If you only plan to build the debug version of Dwmac, you can run it from the terminal and custom certificate is not required.
 
 1.  Open `Keychain Access.app`
-2.  Menu -> `Keychain Access` -> `Certificate Assistance` -> `Create a Certificate...`
+2.  Menu -> `Keychain Access` -> `Certificate Assistant` -> `Create a Certificate...`
     -   Name: `dwmac-codesign-certificate`
     -   Identity Type: `Self-Signed Root`
     -   Certificate Type: `Code Signing`
+
+`install-from-sources.sh` signs with this certificate when it exists, and falls back to ad-hoc signing otherwise.
+With ad-hoc signing, macOS asks for the Accessibility permission again after every install.
 
 ## 3. Entry point scripts
 

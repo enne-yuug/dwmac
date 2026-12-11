@@ -3,15 +3,28 @@ cd "$(dirname "$0")"
 source ./script/setup.sh
 
 rebuild=1
+codesign_identity=""
 while test $# -gt 0; do
     case $1 in
         --dont-rebuild) rebuild=0; shift ;;
+        --codesign-identity) codesign_identity="$2"; shift 2 ;;
         *) echo "Unknown option $1"; exit 1 ;;
     esac
 done
 
 if test $rebuild == 1; then
-    ./build-release.sh
+    # With a stable certificate, macOS keeps the Accessibility permission across rebuilds.
+    # Ad-hoc signing ("-") makes every build a new app to macOS. See dev-docs/development.md
+    if test -z "$codesign_identity"; then
+        if security find-identity -p codesigning | grep -q '"dwmac-codesign-certificate"'; then
+            codesign_identity="dwmac-codesign-certificate"
+        else
+            echo "warning: dwmac-codesign-certificate not found, signing ad-hoc." \
+                "macOS will ask for Accessibility again after each install. See dev-docs/development.md" > /dev/stderr
+            codesign_identity="-"
+        fi
+    fi
+    ./build-release.sh --codesign-identity "$codesign_identity"
 fi
 
 PATH="$PATH:$(brew --prefix)/bin"
