@@ -1,32 +1,10 @@
 # Contributing
 
-## Users cannot create GitHub Issues directly
-
-Dwmac project doesn't accept Issues directly - we ask you to create a [Discussion](https://github.com/hillyu/Dwmac/discussions) first.
-
-The submitted Issues are often either obvious duplicates, environmental problems, or configuration errors by the users themselves.
-For a hobby project, I don't have enough time and energy to process every such submitted Issue.
-
-As an alternative, you can start a Discussion on [GitHub discussions](https://github.com/hillyu/Dwmac/discussions) forum.
-Any Discussion which clearly identifies a problem and can be confirmed or reproduced will be converted to an Issue by maintainers.
-
-It's users' responsibility to minimize their bugs as much as possible.
-All users play a part in bugs reproduction.
-
-In general the flow is the following:
-- Discussions are here to kick-off the discussion and identify what the actionable item exactly is
-- Issues are created later. Issues are well-formed, clear and actionable tasks
-
-This pattern makes it easier for maintainers or contributors to find issues to work on since _almost every_ Issue is ready to be worked on.
+This is a fork of [hillyu/dwmac](https://github.com/hillyu/dwmac), which is itself built on [AeroSpace](https://github.com/nikitabobko/AeroSpace).
 
 ## Submit bugs and feature ideas
 
-Submit bugs to https://github.com/hillyu/Dwmac/discussions/categories/potential-bugs
-Submit feature ideas to https://github.com/hillyu/Dwmac/discussions/categories/feature-ideas
-
-Rules:
-* Search for duplicates (in GitHub Issues and Discussions) before creating a new discussion
-* Upvote for issues/discussions that you find useful
+Open an [issue](https://github.com/enne-yuug/dwmac/issues). Please search for duplicates first.
 
 **Consider including in bug reports**
 
@@ -47,24 +25,18 @@ Rules:
 * Synopsis, if you suggest a new command
 * Mental model description
 
-## Discuss issues/discussions
+## Discuss issues
 
-One of the most useful thing you can do is to discuss issues/discussions.
+One of the most useful thing you can do is to discuss issues.
 
 Imagine that you were assigned to fix the issue.
 Try to suggest the best approach and design on how to fix the issue.
 Suggest the synopsis/config format, reason in written form what is good about it, what is bad about it, what are the alternatives, etc.
 Basically, see the "Prior discussion" section in [Submit Pull Requests](#submit-pull-requests).
 
-If you have something to contribute to the conversation. Do it!
+Please keep the conversation to the point. Discuss one issue at a time, crossreference other issues.
 
-Please keep the conversation to the point. Discuss one issue at a time, crossreference other issues
-
-You can take a look at the following issues:
-
-* Most voted issues: https://github.com/hillyu/Dwmac/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-* Sometimes conversations happen on old issues that aren’t yet closed. See https://github.com/hillyu/Dwmac/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc
-* Issues that are unclear on how to fix, or issues that require design of the interface (CLI or config interface) are tagged with `design-needed` tag https://github.com/hillyu/Dwmac/issues?q=is%3Aissue+is%3Aopen+label%3Adesign-needed
+Open issues: https://github.com/enne-yuug/dwmac/issues
 
 ## Submit Pull Requests
 
@@ -72,7 +44,7 @@ Small and trivial improvements can be submitted without any discussion.
 
 **Prior discussion**. For non-trivial changes (such as user visible changes), it's always better to ask for prior approval and discuss what you want to do before doing it.
 
-Please create a new discussion and describe you want to do.
+Please open an issue and describe what you want to do.
 
 Consider including
 
@@ -112,8 +84,4 @@ Do you like the project? Does Dwmac finally fix your problems with windows manag
 
 ## Share your workflow and tips
 
-Submit your tips to [the Goodies page](https://hillyu.github.io/Dwmac/goodies). The source code of the page can be found in `./docs` directory
-
-## Support the project financially
-
-Supporting the project financially counts as a contribution (even if it's just a $1/month). https://github.com/sponsors/hillyu
+Submit your tips to [the Goodies page](https://enne-yuug.github.io/dwmac/goodies). The source code of the page can be found in `./docs` directory
