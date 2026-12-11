@@ -4,6 +4,10 @@
 
 **Dwmac** is a tiling window manager for macOS. Built on top of [AeroSpace](https://github.com/nikitabobko/AeroSpace), it has evolved drastically into a different project. It offers a distinct window management style, having simplified core logic and added features tailored for a **dwm-style** experience. It follows a **master-stack tiling paradigm**, offering efficient window management without disabling SIP.
 
+> This is a maintained fork of [hillyu/dwmac](https://github.com/hillyu/dwmac), which has had no activity since January 2026.
+> It carries fixes for bugs such as a CPU spin when an app can't be registered, and fixes ported from AeroSpace.
+> See [changelog.md](./changelog.md).
+
 ## 🚀 Key Features
 
 - **Master-Stack Tiling**: Windows are arranged in a master-stack layout, featuring a primary window and a vertical or horizontal stack of secondary windows.
@@ -70,29 +74,23 @@ graph TD
 
 ## 📦 Installation
 
-### Option 1: Homebrew (Recommended)
+Requirements: macOS 13 or newer, Xcode 26 or newer, and [Homebrew](https://brew.sh/).
 
-You can install Dwmac using the custom Homebrew tap:
-
-```bash
-brew tap hillyu/tap
-brew install --cask dwmac
-```
-
-### Option 2: Build from Source
-
-Requirements: Xcode 16+
-
-1.  Clone the repository:
+1.  Install the tools used to build the shell completions:
+    ```bash
+    brew install bash fish rust
+    ```
+2.  *(Recommended)* Create a self-signed code signing certificate named `dwmac-codesign-certificate`, so that macOS keeps the
+    Accessibility permission across updates. See [dev-docs/development.md](./dev-docs/development.md#2-create-codesign-certificate).
+3.  Clone the repository and run the installation script:
     ```bash
     git clone https://github.com/enne-yuug/dwmac.git
     cd dwmac
-    ```
-2.  Run the installation script:
-    ```bash
     ./install-from-sources.sh
     ```
-    This will compile the release build and install it to `/Applications/Dwmac.app`.
+    This builds the release version and installs `/Applications/Dwmac.app` and the `dwmac` CLI with shell completions.
+
+To update, `git pull` and run `./install-from-sources.sh` again.
 
 ## 🔄 Changes from AeroSpace
 
@@ -116,7 +114,7 @@ Dwmac is based on AeroSpace. If you are migrating, please note the following cha
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request or open a Discussion.
+Contributions are welcome! Please feel free to open an issue or submit a Pull Request. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## 📄 License
 

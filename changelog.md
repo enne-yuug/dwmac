@@ -1,5 +1,37 @@
 # Changelog
 
+## Unreleased (fork of hillyu/dwmac v0.2.1)
+
+**Bug Fixes:**
+
+*   **CPU spin:** dwmac no longer retries registering an app forever when macOS won't let it observe the app (for example an app that quit right after launching, or the Dock). This caused high CPU use in dwmac, launchd and logd, and hung CLI commands.
+*   **Stack gaps:** inner gaps that don't fit in the stack are dropped instead of giving windows a negative size ([hillyu/dwmac#4](https://github.com/hillyu/dwmac/issues/4)).
+*   **Config:** `default-mfact` outside 0.05–0.95 is now a config error instead of a negative master or stack size. A config file that can't be read is reported instead of being replaced by the defaults.
+*   **Ported from AeroSpace:**
+    *   A crash ("Value is already destroyed") when an app quits.
+    *   Floating windows could get stuck in a screen corner.
+    *   Clicking the menu bar switched workspace when "Displays have separate Spaces" is off.
+    *   Focus jumped to the first window after a fullscreen window closed.
+    *   A tiled window could be left out of the layout after a fast mouse drag.
+    *   Menu bar style previews disappeared when built with the macOS 27 SDK.
+    *   An over-release of the Accessibility prompt option.
+
+**Fork:**
+
+*   Bundle ID is now `io.github.enne-yuug.dwmac`. macOS treats it as a new app, so grant Accessibility again after updating.
+*   Install from source with `./install-from-sources.sh`, which signs with `dwmac-codesign-certificate` when it exists. There is no Homebrew tap.
+*   Docs are published to https://enne-yuug.github.io/dwmac/ and bugs go to GitHub Issues.
+*   The menu bar no longer shows upstream's GitHub Sponsors button.
+*   Restored AeroSpace's copyright notice in the license, which dwmac had replaced.
+
+**Build & Maintenance:**
+
+*   Builds with Swift 6.4 (Xcode 27) under warnings-as-errors.
+*   `run-tests.sh` and `build-release.sh` pass on a clean checkout. The docs build works on Ruby 4.
+*   Removed `node_modules`, which had been committed by accident.
+
+## v0.2.1 and earlier
+
 **Features & Enhancements:**
 
 *   **"i3 style ordered with icons" Menu Bar Style:**
