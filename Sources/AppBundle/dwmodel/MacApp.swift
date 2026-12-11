@@ -68,6 +68,11 @@ final class MacApp: AbstractApp {
                 let subscriptions = (try? AxSubscription.bulkSubscribe(nsApp, axApp, job, handlers)) ?? []
                 let isGood = !subscriptions.isEmpty
                 let app = isGood ? MacApp(nsApp, axApp, subscriptions, Thread.current) : nil
+
+                let appAxSubscriptionsThreadGuarded = app?.appAxSubscriptions
+                let windowsThreadGuarded = app?.windows
+                let axAppThreadGuarded = app?.axApp
+
                 Task { @MainActor in
                     allAppsMap[pid] = app
                     wipPids[pid] = nil
@@ -75,6 +80,12 @@ final class MacApp: AbstractApp {
                 }
                 if isGood {
                     CFRunLoopRun()
+
+                    // The run loop has stopped (see destroy()), so no job can touch these anymore.
+                    // Destroy AX objects in reverse order of their creation
+                    appAxSubscriptionsThreadGuarded?.destroy()
+                    windowsThreadGuarded?.destroy()
+                    axAppThreadGuarded?.destroy()
                 }
             }
         }
@@ -317,12 +328,9 @@ final class MacApp: AbstractApp {
             job.cancel()
         }
         setFrameJobs = [:]
-        thread?.runInLoopAsync { [windows, appAxSubscriptions, axApp] job in
-            appAxSubscriptions.destroy() // Destroy AX objects in reverse order of their creation
-            windows.destroy()
-            axApp.destroy()
-            CFRunLoopStop(CFRunLoopGetCurrent())
-        }
+        // The AX objects are destroyed on the app's thread once its run loop returns (see getOrRegister). Destroying them
+        // in this job crashed with "Value is already destroyed" when a job queued after it touched them.
+        thread?.runInLoopAsync { job in CFRunLoopStop(CFRunLoopGetCurrent()) }
         thread = nil // Disallow all future job submissions
     }
 
