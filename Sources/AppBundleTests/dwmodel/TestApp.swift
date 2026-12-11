@@ -12,7 +12,7 @@ final class TestApp: AbstractApp {
 
     private init() {
         self.pid = 0
-        self.rawAppBundleId = "hillyu.Dwmac.test-app"
+        self.rawAppBundleId = "io.github.enne-yuug.dwmac.test-app"
         self.name = rawAppBundleId
     }
 

@@ -106,7 +106,7 @@ Dwmac is based on AeroSpace. If you are migrating, please note the following cha
 | **Config File** | `.aerospace.toml` | **`.dwmac.toml`** |
 | **Config Location** | `~/.config/aerospace/aerospace.toml` | **`~/.config/dwmac/dwmac.toml`** |
 | **Env Variables** | `AEROSPACE_*` (e.g., `AEROSPACE_WORKSPACE`) | **`DWMAC_*`** (e.g., `DWMAC_WORKSPACE`) |
-| **Bundle ID** | `bobko.aerospace` | **`hillyu.dwmac`** |
+| **Bundle ID** | `bobko.aerospace` | **`io.github.enne-yuug.dwmac`** |
 
 ## 📚 Documentation
 

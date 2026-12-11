@@ -299,7 +299,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = "0.0.0-SNAPSHOT";
-				PRODUCT_BUNDLE_IDENTIFIER = hillyu.dwmac;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.enne-yuug.dwmac";
 				PRODUCT_NAME = Dwmac;
 				SDKROOT = macosx;
 				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
@@ -322,7 +322,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = "0.0.0-SNAPSHOT";
-				PRODUCT_BUNDLE_IDENTIFIER = hillyu.dwmac.debug;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.enne-yuug.dwmac.debug";
 				PRODUCT_NAME = "Dwmac-Debug";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.2;

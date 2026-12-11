@@ -37,10 +37,10 @@ targets:
       configs:
         Debug:
           PRODUCT_NAME: Dwmac-Debug
-          PRODUCT_BUNDLE_IDENTIFIER: hillyu.dwmac.debug
+          PRODUCT_BUNDLE_IDENTIFIER: io.github.enne-yuug.dwmac.debug
         Release:
           PRODUCT_NAME: Dwmac
-          PRODUCT_BUNDLE_IDENTIFIER: hillyu.dwmac
+          PRODUCT_BUNDLE_IDENTIFIER: io.github.enne-yuug.dwmac
           SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
           GCC_TREAT_WARNINGS_AS_ERRORS: YES
     entitlements:
